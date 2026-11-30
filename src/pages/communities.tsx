@@ -1,5 +1,5 @@
 import CommunityBanner from '../components/communityBanner'
-import { communityData } from '../data/communities'
+import { communityData, isJoined } from '../data/communities'
 import './communities.css'
 
 export default function Communities() {
@@ -10,7 +10,9 @@ export default function Communities() {
                 <p>Pick a community to see its active and upcoming quests.</p>
             </header>
 
-            {communityData.map((community) => (
+            {communityData
+                .filter((community) => isJoined(community.id))
+                .map((community) => (
                 <CommunityBanner key={community.id} community={community} />
             ))}
         </main>

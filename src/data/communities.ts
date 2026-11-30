@@ -70,7 +70,7 @@ export const communityData : CommunityProps[] = [
             "Check the surf forecast and include wave height in the description.",
             "Beginner quests must stay at beaches with a lifeguard on duty.",
             "Never paddle out alone; surf with at least one other participant.",
-            "Wetsuits are required when water is below 60°F."
+            "Wetsuits are required when water is below 60ï¿½F."
         ],
         bannerUrl : surfingBanner,
         communityQuestIds : ["dawn-patrol-pismo", "beginner-surf-lesson", "morro-rock-session"]
@@ -81,4 +81,15 @@ export const communityData : CommunityProps[] = [
 
 export function getCommunity(id : string | undefined) : CommunityProps | undefined {
     return communityData.find((community) => community.id === id)
+}
+
+// Prototype membership resets when the page is refreshed or restarted.
+const leftCommunityIds = new Set<string>();
+
+export function isJoined(communityId: string): boolean {
+  return !leftCommunityIds.has(communityId);
+}
+
+export function leaveCommunity(communityId: string): void {
+  leftCommunityIds.add(communityId);
 }

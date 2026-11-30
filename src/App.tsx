@@ -7,6 +7,7 @@ import Login from './pages/login'
 import RequireAuth from './components/requireAuth'
 import NotFound from './pages/notFound'
 import CommunityQuests from './pages/community-quests'
+import PendingQuests from './pages/pending-quests'
 
 function AppRoutes() {
   return (
@@ -17,6 +18,7 @@ function AppRoutes() {
           <Route index element={<Navigate to='/communities' replace/>}/>
           <Route path='communities' element={<Communities/>}/>
           <Route path='communities/:communityId' element={<CommunityQuests/>}/>
+          <Route path='communities/:communityId/pending' element={<PendingQuests/>}/>
         </Route>
         <Route path='404' element={<NotFound/>}/>
       </Route>

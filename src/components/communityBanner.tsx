@@ -1,4 +1,4 @@
-import { FaWrench } from "react-icons/fa";
+import { FaShieldAlt } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import type { CommunityProps } from "../data/communities";
 import { bannerStyle } from "../utils/bannerStyle";
@@ -20,12 +20,9 @@ export default function CommunityBanner({
         style={style}
       >
         {isModeratedCommunity && (
-          <span
-            className="ModeratedCommunityIcon"
-            aria-label="Moderated community"
-            title="Moderated community"
-          >
-            <FaWrench aria-hidden="true" />
+          <span className="moderator-badge">
+            <FaShieldAlt aria-hidden="true" />
+            Moderator
           </span>
         )}
 

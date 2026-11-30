@@ -1,17 +1,17 @@
 .create-quest-modal {
-    padding: 28px;
+    padding: clamp(16px, 3.5dvh, 28px) clamp(16px, 5vw, 28px);
     color: var(--color-text-accent);
 }
 
 .create-quest-modal h2 {
     margin: 0;
-    font-size: 26px;
+    font-size: clamp(21px, 3.2dvh, 26px);
     text-align: center;
     color: var(--color-text-accent);
 }
 
 .create-quest-community {
-    margin: 4px 0 24px;
+    margin: 4px 0 clamp(12px, 3dvh, 24px);
     text-align: center;
     font-size: 14px;
     color: var(--color-text-muted);
@@ -20,7 +20,7 @@
 .create-quest-form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: clamp(10px, 2dvh, 16px);
 }
 
 .create-quest-form label {
@@ -35,7 +35,7 @@
 .create-quest-form textarea {
     box-sizing: border-box;
     width: 100%;
-    padding: 10px 12px;
+    padding: clamp(7px, 1.3dvh, 10px) 12px;
     border: 1px solid var(--color-text-muted);
     border-radius: 8px;
     background: var(--color-surface);
@@ -69,7 +69,7 @@
 .create-quest-actions {
     display: flex;
     gap: 12px;
-    margin-top: 8px;
+    margin-top: clamp(0px, 1dvh, 8px);
 }
 
 .create-quest-actions button {
@@ -92,7 +92,7 @@
     color: var(--color-surface);
 }
 
-@media (max-width: 400px) {
+@media (max-width: 340px) {
     .create-quest-row {
         grid-template-columns: 1fr;
     }
@@ -107,7 +107,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin: 0 0 24px;
+    margin: 0 0 clamp(12px, 3dvh, 24px);
     padding-left: 22px;
     font-size: 15px;
     line-height: 1.5;
@@ -125,4 +125,12 @@
     width: 18px;
     height: 18px;
     accent-color: var(--color-primary);
+}
+
+/* Short screens: let multi-line fields shrink so the form fits without scrolling */
+@media (max-height: 700px) {
+    .create-quest-form textarea {
+        min-height: 3.2em;
+        max-height: 18dvh;
+    }
 }
