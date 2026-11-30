@@ -248,3 +248,7 @@ button.community-status:hover,
 button.community-status:focus-visible {
   background: rgba(255, 255, 255, 0.16);
 }
+
+.community-title .moderator-badge {
+  margin-top: 8px;
+}

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
-import { FaChevronLeft, FaCog, FaClipboardList } from "react-icons/fa";
+import { FaChevronLeft, FaCog, FaClipboardList, FaShieldAlt } from "react-icons/fa";
 import { toast } from "react-toastify";
 import CreateQuestButton from "../components/createQuestButton";
 import CreateQuestModal from "../components/createQuestModal";
@@ -128,8 +128,16 @@ export default function CommunityQuests() {
           style={bannerStyle(community.bannerUrl, true)}
         >
           <div className="community-heading">
-            <h2 className="page-title">{community.name}</h2>
+            <div className="community-title">
+              <h2 className="page-title">{community.name}</h2>
 
+              {isModeratedCommunity && (
+                <span className="moderator-badge">
+                  <FaShieldAlt aria-hidden="true" />
+                  Moderator
+                </span>
+              )}
+            </div>
             <div className="community-actions">
               <button
                 type="button"

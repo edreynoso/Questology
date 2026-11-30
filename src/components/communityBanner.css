@@ -43,3 +43,13 @@
   color: var(--color-primary);
   font-size: 12px;
 }
+
+.CommunityBanner {
+  position: relative;
+}
+
+.CommunityBanner .moderator-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
