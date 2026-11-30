@@ -11,7 +11,7 @@ Open the URL Vite prints (usually http://localhost:5173).
 
 ## Viewing on mobile
 
-The app is designed for mobile screens only. On desktop, open the browser dev tools and turn on device emulation (Chrome: `Ctrl+Shift+M` / `Cmd+Shift+M`), then choose a phone such as iPhone 14 or Pixel 7.
+The app is designed for mobile screens only. On desktop, open the browser dev tools and turn on device emulation (Chrome: `Ctrl+Shift+M` / `Cmd+Shift+M`), then choose the iPhone 16 Pro Max as the device.
 
 ## Notes for user testing
 
