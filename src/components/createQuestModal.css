@@ -92,7 +92,7 @@
     color: var(--color-surface);
 }
 
-@media (max-width: 400px) {
+@media (max-width: 340px) {
     .create-quest-row {
         grid-template-columns: 1fr;
     }

@@ -121,17 +121,17 @@ export default function CreateQuestModal({
             Description
             <textarea
               required
-              rows={4}
+              rows={3}
               value={description}
               onChange={(event) => setDescription(event.target.value)}
             />
           </label>
 
           <label>
-            Additional requirements{" "}
-            <span className="create-quest-hint">(optional, one per line)</span>
+            Extra requirements
             <textarea
-              rows={3}
+              rows={2}
+              placeholder="Optional, one per line"
               value={requirements}
               onChange={(event) => setRequirements(event.target.value)}
             />
