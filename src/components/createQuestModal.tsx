@@ -31,11 +31,17 @@ export default function CreateQuestModal({
   const [location, setLocation] = useState("");
   const [description, setDescription] = useState("");
   const [requirements, setRequirements] = useState("");
+  const today = new Date().toLocaleDateString("en-CA");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setAcknowledged(false);
     setShowRequirements(true);
+
+    if (date < today) {
+      alert("Past dates aren't allowed");
+      return;
+    }
   }
 
   function handleSubmitForReview() {
@@ -83,6 +89,7 @@ export default function CreateQuestModal({
               Date
               <input
                 type="date"
+                min={today}
                 required
                 value={date}
                 onChange={(event) => setDate(event.target.value)}
