@@ -40,10 +40,10 @@
   color: var(--color-surface);
 }
 
-/* Keep bottom-anchored text clear of the right-hand action column */
+/* Keep text clear of the top-right options button */
 .community-heading,
 .community-banner p {
-  padding-right: 88px;
+  padding-right: 48px;
 }
 
 .community-heading {
@@ -58,16 +58,6 @@
   text-shadow: 0 1px 3px var(--color-shadow);
 }
 
-.community-status {
-  flex-shrink: 0;
-  margin-top: 6px;
-  padding: 3px 10px;
-  border: 1px solid var(--color-surface);
-  border-radius: 999px;
-  color: var(--color-surface);
-  font-size: 13px;
-  font-weight: 500;
-}
 
 .community-banner p {
   font-size: 11px;
@@ -162,15 +152,9 @@ button.quest-list-item + button.quest-list-item {
 }
 
 .community-actions {
-  position: absolute;
-  top: 18px;
-  right: 16px;
-  bottom: 12px;
-
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-end;
+  margin-top: 12px;
 }
 
 .community-action-buttons {
@@ -179,35 +163,43 @@ button.quest-list-item + button.quest-list-item {
   gap: 4px;
 }
 
-.community-settings-button,
 .pending-quests-button {
   display: flex;
   align-items: center;
-  gap: 3px;
-  padding: 3px 7px;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
   border: 1px solid var(--color-surface);
   border-radius: 999px;
-  background: transparent;
+  background: rgba(0, 0, 0, 0.25);
   color: var(--color-surface);
   font: inherit;
-  font-size: 10px;
-  line-height: 1.1;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
   cursor: pointer;
 }
 
-.community-settings-button:hover,
-.community-settings-button:focus-visible,
+.pending-quests-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 800;
+}
+
 .pending-quests-button:hover,
 .pending-quests-button:focus-visible {
   background: rgba(255, 255, 255, 0.16);
 }
 
-button.community-status {
-  background: transparent;
-  font-family: inherit;
-  cursor: pointer;
-  min-height: 44px;
-}
 
 .leave-community-modal {
   padding: 28px 20px 20px;
@@ -224,7 +216,7 @@ button.community-status {
 
 .leave-community-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 8px;
 }
 
@@ -240,15 +232,77 @@ button.community-status {
 }
 
 .leave-community-actions button:last-child {
-  background: var(--color-primary);
+  border-color: var(--color-danger);
+  background: var(--color-danger);
   color: var(--color-surface);
 }
 
-button.community-status:hover,
-button.community-status:focus-visible {
-  background: rgba(255, 255, 255, 0.16);
-}
 
 .community-title .moderator-badge {
   margin-top: 8px;
+}
+
+.community-menu-button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-surface);
+  font-size: 18px;
+  filter: drop-shadow(0 1px 2px var(--color-shadow));
+  cursor: pointer;
+}
+
+.community-menu-button:hover,
+.community-menu-button:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.community-menu-modal {
+  padding: 28px 20px 20px;
+  text-align: left;
+}
+
+.community-menu-modal h2 {
+  margin: 0 32px 4px 0;
+}
+
+.community-menu-status {
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+
+.community-menu-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.community-menu-options button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.community-menu-options .community-menu-leave {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+  color: var(--color-surface);
 }

@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
-import { FaChevronLeft, FaCog, FaClipboardList, FaShieldAlt } from "react-icons/fa";
+import {
+  FaChevronLeft,
+  FaClipboardList,
+  FaCog,
+  FaEllipsisV,
+  FaShieldAlt,
+  FaSignOutAlt,
+} from "react-icons/fa";
 import { toast } from "react-toastify";
 import CreateQuestButton from "../components/createQuestButton";
 import CreateQuestModal from "../components/createQuestModal";
@@ -81,6 +88,7 @@ export default function CommunityQuests() {
   // Bumped after submit/review/RSVP so quests re-read from the data module
   const [, setQuestDataVersion] = useState(0);
   const [showLeaveConfirmation, setShowLeaveConfirmation] = useState(false);
+  const [showCommunityMenu, setShowCommunityMenu] = useState(false);
 
   if (!community) {
     return <NotFound />;
@@ -98,6 +106,9 @@ export default function CommunityQuests() {
   const upcomingQuests = quests.filter((quest) => quest.status === "upcoming");
   const currentCommunityId = community.id;
   const isModeratedCommunity = community.isModerated;
+  const pendingQuestCount = isModeratedCommunity
+    ? getCommunityQuests(community.id, "pending").length
+    : 0;
   
   function handleSubmitForReview(quest: QuestProps) {
     submitQuest(quest, currentCommunityId);
@@ -127,6 +138,16 @@ export default function CommunityQuests() {
           className="community-banner"
           style={bannerStyle(community.bannerUrl, true)}
         >
+          <button
+            type="button"
+            className="community-menu-button"
+            aria-label="Community options"
+            title="Community options"
+            onClick={() => setShowCommunityMenu(true)}
+          >
+            <FaEllipsisV aria-hidden="true" />
+          </button>
+
           <div className="community-heading">
             <div className="community-title">
               <h2 className="page-title">{community.name}</h2>
@@ -138,44 +159,30 @@ export default function CommunityQuests() {
                 </span>
               )}
             </div>
-            <div className="community-actions">
-              <button
-                type="button"
-                className="community-status"
-                onClick={() => setShowLeaveConfirmation(true)}
-              >
-                Joined ▾
-              </button>
-              {isModeratedCommunity && (
-                <div className="community-action-buttons">
-                  <button
-                    type="button"
-                    className="pending-quests-button"
-                    onClick={() => navigate(`/communities/${community.id}/pending`)}
-                  >
-                    <FaClipboardList aria-hidden="true" />
-                    Pending Quests
-                  </button>
-                  <button
-                    type="button"
-                    className="community-settings-button"
-                    aria-label="Community settings"
-                    title="Community settings"
-                    onClick={() => {
-                      toast.info("Community settings are not implemented yet!");
-                      navigate(NOT_FOUND_PATH, {
-                        state: { feature: "Community settings" },
-                      });
-                    }}
-                  >
-                    <FaCog aria-hidden="true" />Settings
-                  </button>
-                </div>
-              )}
-            </div>
           </div>
 
           <p>{community.description}</p>
+
+          {isModeratedCommunity && (
+            <div className="community-actions">
+              <button
+                type="button"
+                className="pending-quests-button"
+                onClick={() => navigate(`/communities/${community.id}/pending`)}
+              >
+                <FaClipboardList aria-hidden="true" />
+                Pending
+                {pendingQuestCount > 0 && (
+                  <span
+                    className="pending-quests-count"
+                    aria-label={`${pendingQuestCount} pending`}
+                  >
+                    {pendingQuestCount}
+                  </span>
+                )}
+              </button>
+            </div>
+          )}
         </section>
 
         <div className="quest-sections">
@@ -219,6 +226,47 @@ export default function CommunityQuests() {
           onClose={() => setSelectedQuest(null)}
           onRsvp={handleRsvp}
         />
+      )}
+
+      {showCommunityMenu && (
+        <Modal
+          label={`${community.name} options`}
+          onClose={() => setShowCommunityMenu(false)}
+          className="community-menu-modal"
+        >
+          <h2>{community.name}</h2>
+          <p className="community-menu-status">You have joined this community.</p>
+
+          <div className="community-menu-options">
+            {isModeratedCommunity && (
+              <button
+                type="button"
+                onClick={() => {
+                  setShowCommunityMenu(false);
+                  toast.info("Community settings are not implemented yet!");
+                  navigate(NOT_FOUND_PATH, {
+                    state: { feature: "Community settings" },
+                  });
+                }}
+              >
+                <FaCog aria-hidden="true" />
+                Settings
+              </button>
+            )}
+
+            <button
+              type="button"
+              className="community-menu-leave"
+              onClick={() => {
+                setShowCommunityMenu(false);
+                setShowLeaveConfirmation(true);
+              }}
+            >
+              <FaSignOutAlt aria-hidden="true" />
+              Leave community
+            </button>
+          </div>
+        </Modal>
       )}
 
       {showLeaveConfirmation && (
