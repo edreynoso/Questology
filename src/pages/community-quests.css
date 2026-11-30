@@ -173,33 +173,31 @@ button.quest-list-item + button.quest-list-item {
   justify-content: space-between;
 }
 
-/* Pins Joined to the bottom when there is no settings button */
-.community-actions .community-status {
-  margin-top: auto;
-}
-
 .community-action-buttons {
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
-.community-settings-button {
+.community-settings-button,
+.pending-quests-button {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
+  gap: 3px;
+  padding: 3px 7px;
   border: 1px solid var(--color-surface);
   border-radius: 999px;
   background: transparent;
   color: var(--color-surface);
-  font-size: 16px;
+  font: inherit;
+  font-size: 10px;
+  line-height: 1.1;
   cursor: pointer;
 }
 
 .community-settings-button:hover,
-.community-settings-button:focus-visible {
+.community-settings-button:focus-visible,
+.pending-quests-button:hover,
+.pending-quests-button:focus-visible {
   background: rgba(255, 255, 255, 0.16);
 }

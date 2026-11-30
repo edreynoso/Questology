@@ -1,17 +1,15 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { FaChevronLeft, FaCog } from "react-icons/fa";
+import { FaChevronLeft, FaCog, FaClipboardList } from "react-icons/fa";
 import { toast } from "react-toastify";
 import CreateQuestButton from "../components/createQuestButton";
 import CreateQuestModal from "../components/createQuestModal";
 import QuestDetailsModal from "../components/questDetailsModal";
-import PendingQuestDetailsModal from "../components/pendingQuestDetailsModal";
 import { getCommunity } from "../data/communities";
 import {
   formatQuestDate,
   getCommunityQuests,
   hasRsvped,
-  reviewQuest,
   rsvpToQuest,
   submitQuest,
   type QuestProps,
@@ -75,8 +73,6 @@ export default function CommunityQuests() {
   const navigate = useNavigate();
   const [selectedQuest, setSelectedQuest] = useState<QuestProps | null>(null);
   const [showCreateQuest, setShowCreateQuest] = useState(false);
-  const [selectedPendingQuest, setSelectedPendingQuest] =
-    useState<QuestProps | null>(null);
   // Bumped after submit/review/RSVP so quests re-read from the data module
   const [, setQuestDataVersion] = useState(0);
 
@@ -92,9 +88,6 @@ export default function CommunityQuests() {
   const upcomingQuests = quests.filter((quest) => quest.status === "upcoming");
   const currentCommunityId = community.id;
   const isModeratedCommunity = community.isModerated;
-  const pendingQuests = isModeratedCommunity
-    ? getCommunityQuests(currentCommunityId, "pending")
-    : [];
   
   function handleSubmitForReview(quest: QuestProps) {
     submitQuest(quest, currentCommunityId);
@@ -105,11 +98,6 @@ export default function CommunityQuests() {
         ? `${quest.name} was submitted for review!`
         : `${quest.name} was posted to Upcoming Quests!`,
     );
-  }
-
-  function handleQuestReviewed(questId: string, action: "approve" | "deny") {
-    reviewQuest(questId, action);
-    setQuestDataVersion((version) => version + 1);
   }
 
   function handleRsvp(questId: string) {
@@ -133,8 +121,17 @@ export default function CommunityQuests() {
             <h2 className="page-title">{community.name}</h2>
 
             <div className="community-actions">
+              <span className="community-status">Joined</span>
               {isModeratedCommunity && (
                 <div className="community-action-buttons">
+                  <button
+                    type="button"
+                    className="pending-quests-button"
+                    onClick={() => navigate(`/communities/${community.id}/pending`)}
+                  >
+                    <FaClipboardList aria-hidden="true" />
+                    Pending Quests
+                  </button>
                   <button
                     type="button"
                     className="community-settings-button"
@@ -147,13 +144,10 @@ export default function CommunityQuests() {
                       });
                     }}
                   >
-                    <FaCog aria-hidden="true" />
+                    <FaCog aria-hidden="true" />Settings
                   </button>
                 </div>
               )}
-
-              <span className="community-status">Joined</span>
-
             </div>
           </div>
 
@@ -180,18 +174,6 @@ export default function CommunityQuests() {
               signedUpQuestIds={signedUpQuestIds}
             />
           </section>
-
-          {isModeratedCommunity && (
-            <section className="pending-quests">
-              <h3 className="section-title">Pending Quests</h3>
-              <QuestList
-                quests={pendingQuests}
-                emptyText="No quests are waiting for approval."
-                onSelect={setSelectedPendingQuest}
-                signedUpQuestIds={[]}
-              />
-            </section>
-          )}
         </div>
       </div>
 
@@ -212,17 +194,6 @@ export default function CommunityQuests() {
           quest={selectedQuest}
           onClose={() => setSelectedQuest(null)}
           onRsvp={handleRsvp}
-        />
-      )}
-
-      {selectedPendingQuest && (
-        <PendingQuestDetailsModal
-          key={selectedPendingQuest.id}
-          quest={selectedPendingQuest}
-          onClose={() => setSelectedPendingQuest(null)}
-          onReview={(action) =>
-            handleQuestReviewed(selectedPendingQuest.id, action)
-          }
         />
       )}
     </>
