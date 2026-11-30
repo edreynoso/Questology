@@ -1,11 +1,15 @@
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { FaChevronLeft, FaCog, FaClipboardList } from "react-icons/fa";
 import { toast } from "react-toastify";
 import CreateQuestButton from "../components/createQuestButton";
 import CreateQuestModal from "../components/createQuestModal";
 import QuestDetailsModal from "../components/questDetailsModal";
-import { getCommunity } from "../data/communities";
+import {
+  getCommunity,
+  isJoined,
+  leaveCommunity,
+} from "../data/communities";
 import {
   formatQuestDate,
   getCommunityQuests,
@@ -17,6 +21,7 @@ import {
 import { bannerStyle } from "../utils/bannerStyle";
 import NotFound, { NOT_FOUND_PATH } from "./notFound";
 import "./community-quests.css";
+import Modal from "../components/modal";
 
 type QuestListProps = {
   quests: QuestProps[];
@@ -75,9 +80,14 @@ export default function CommunityQuests() {
   const [showCreateQuest, setShowCreateQuest] = useState(false);
   // Bumped after submit/review/RSVP so quests re-read from the data module
   const [, setQuestDataVersion] = useState(0);
+  const [showLeaveConfirmation, setShowLeaveConfirmation] = useState(false);
 
   if (!community) {
     return <NotFound />;
+  }
+
+  if (!isJoined(community.id)) {
+    return <Navigate to="/communities" replace />;
   }
 
   const quests = getCommunityQuests(community.id, "approved");
@@ -121,7 +131,13 @@ export default function CommunityQuests() {
             <h2 className="page-title">{community.name}</h2>
 
             <div className="community-actions">
-              <span className="community-status">Joined</span>
+              <button
+                type="button"
+                className="community-status"
+                onClick={() => setShowLeaveConfirmation(true)}
+              >
+                Joined ▾
+              </button>
               {isModeratedCommunity && (
                 <div className="community-action-buttons">
                   <button
@@ -195,6 +211,38 @@ export default function CommunityQuests() {
           onClose={() => setSelectedQuest(null)}
           onRsvp={handleRsvp}
         />
+      )}
+
+      {showLeaveConfirmation && (
+        <Modal
+          label={`Leave ${community.name}?`}
+          onClose={() => setShowLeaveConfirmation(false)}
+          className="leave-community-modal"
+        >
+          <h2>Leave {community.name}?</h2>
+          <p>Are you sure you want to leave this community?</p>
+
+          <div className="leave-community-actions">
+            <button
+              type="button"
+              onClick={() => setShowLeaveConfirmation(false)}
+            >
+              Stay
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                leaveCommunity(community.id);
+                setShowLeaveConfirmation(false);
+                navigate("/communities", { replace: true });
+                toast.success(`You left ${community.name}.`);
+              }}
+            >
+              Leave community
+            </button>
+          </div>
+        </Modal>
       )}
     </>
   );

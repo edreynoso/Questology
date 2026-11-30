@@ -201,3 +201,50 @@ button.quest-list-item + button.quest-list-item {
 .pending-quests-button:focus-visible {
   background: rgba(255, 255, 255, 0.16);
 }
+
+button.community-status {
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.leave-community-modal {
+  padding: 28px 20px 20px;
+  text-align: left;
+}
+
+.leave-community-modal h2 {
+  margin: 0 32px 12px 0;
+}
+
+.leave-community-modal p {
+  margin-bottom: 20px;
+}
+
+.leave-community-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.leave-community-actions button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.leave-community-actions button:last-child {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+button.community-status:hover,
+button.community-status:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+}
